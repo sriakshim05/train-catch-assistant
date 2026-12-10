@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -9,25 +8,13 @@ import 'package:intl/intl.dart';
 import '../services/timetable_service.dart';
 
 // ─────────────────────────── CONSTANTS ───────────────────────────
-<<<<<<< HEAD
 const _kPrimary = Color(0xFF1a1a1a);
 const _kAccent = Color(0xFF00FF41);
 const _kBg = Color(0xFF000000);
 const _kCard = Color(0xFF1a1a1a);
 const _kCardBorder = Color(0xFF2a2a2a);
-const _kSurface = Color(0xFF0a0a0a);
 const _kTextPrimary = Colors.white;
 const _kTextSecondary = Color(0xFF888888);
-=======
-const _kPrimary = Color(0xFF6C63FF);
-const _kAccent = Color(0xFF00D4AA);
-const _kBg = Color(0xFF0A0E21);
-const _kCard = Color(0xFF1A1F3C);
-const _kCardBorder = Color(0xFF2A3060);
-const _kSurface = Color(0xFF141831);
-const _kTextPrimary = Colors.white;
-const _kTextSecondary = Color(0xFF8B92B8);
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
 const _kError = Color(0xFFFF6B6B);
 
 // ─────────────────────────── SCREEN ───────────────────────────────
@@ -39,8 +26,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen>
-    with TickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _mainStationCtrl = TextEditingController();
   final _depTimeCtrl = TextEditingController();
@@ -90,28 +76,25 @@ class _HomeScreenState extends State<HomeScreen>
         vsync: this, duration: const Duration(milliseconds: 1500))
       ..repeat(reverse: true);
 
-    _headerFade =
-        CurvedAnimation(parent: _headerCtrl, curve: Curves.easeOut);
-    _headerSlide = Tween<Offset>(
-            begin: const Offset(0, -0.3), end: Offset.zero)
+    _headerFade = CurvedAnimation(parent: _headerCtrl, curve: Curves.easeOut);
+    _headerSlide = Tween<Offset>(begin: const Offset(0, -0.3), end: Offset.zero)
         .animate(CurvedAnimation(parent: _headerCtrl, curve: Curves.easeOut));
 
-    _card1Slide = Tween<Offset>(
-            begin: const Offset(-0.4, 0), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _card1Ctrl, curve: Curves.easeOutCubic));
+    _card1Slide = Tween<Offset>(begin: const Offset(-0.4, 0), end: Offset.zero)
+        .animate(
+            CurvedAnimation(parent: _card1Ctrl, curve: Curves.easeOutCubic));
 
-    _card2Slide = Tween<Offset>(
-            begin: const Offset(0.4, 0), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _card2Ctrl, curve: Curves.easeOutCubic));
+    _card2Slide = Tween<Offset>(begin: const Offset(0.4, 0), end: Offset.zero)
+        .animate(
+            CurvedAnimation(parent: _card2Ctrl, curve: Curves.easeOutCubic));
 
-    _resultFade =
-        CurvedAnimation(parent: _resultCtrl, curve: Curves.easeOut);
-    _resultSlide = Tween<Offset>(
-            begin: const Offset(0, 0.3), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _resultCtrl, curve: Curves.easeOutCubic));
+    _resultFade = CurvedAnimation(parent: _resultCtrl, curve: Curves.easeOut);
+    _resultSlide = Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero)
+        .animate(
+            CurvedAnimation(parent: _resultCtrl, curve: Curves.easeOutCubic));
 
-    _pulse = Tween<double>(begin: 1.0, end: 1.06).animate(
-        CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
+    _pulse = Tween<double>(begin: 1.0, end: 1.06)
+        .animate(CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
   }
 
   Future<void> _startEntryAnimations() async {
@@ -140,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen>
     super.dispose();
   }
 
-  // ─────────────── ACTIONS ────────────────
+  // ─────────────── ACTIONS ──────────────
 
   Future<void> _detectLocation() async {
     setState(() => _locLoading = true);
@@ -191,8 +174,7 @@ class _HomeScreenState extends State<HomeScreen>
 
       final t = DateFormat('HH:mm').parse(depRaw);
       final now = DateTime.now();
-      final mainDep =
-          DateTime(now.year, now.month, now.day, t.hour, t.minute);
+      final mainDep = DateTime(now.year, now.month, now.day, t.hour, t.minute);
 
       final rec = await TimetableService().recommendTrain(
         mainStation: mainStation,
@@ -236,8 +218,7 @@ class _HomeScreenState extends State<HomeScreen>
             const SizedBox(width: 12),
             Expanded(
               child: Text(message,
-                  style: const TextStyle(
-                      color: _kTextPrimary, fontSize: 13)),
+                  style: const TextStyle(color: _kTextPrimary, fontSize: 13)),
             ),
           ],
         ),
@@ -259,8 +240,7 @@ class _HomeScreenState extends State<HomeScreen>
           SafeArea(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -380,8 +360,8 @@ class _HomeScreenState extends State<HomeScreen>
 
                     // ── Search Button ──
                     FadeTransition(
-                      opacity:
-                          CurvedAnimation(parent: _btnCtrl, curve: Curves.easeOut),
+                      opacity: CurvedAnimation(
+                          parent: _btnCtrl, curve: Curves.easeOut),
                       child: _buildSearchButton(),
                     ),
                     const SizedBox(height: 24),
@@ -453,38 +433,25 @@ class _HomeScreenState extends State<HomeScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-<<<<<<< HEAD
-=======
-        // Logo container
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
         Container(
           width: 58,
           height: 58,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-<<<<<<< HEAD
               colors: [_kAccent, Color(0xFF00DD35)],
-=======
-              colors: [_kPrimary, Color(0xFF9C95FF)],
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(18),
             boxShadow: [
               BoxShadow(
-<<<<<<< HEAD
                 color: _kAccent.withOpacity(0.5),
-=======
-                color: _kPrimary.withOpacity(0.5),
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
-          child: const Icon(Icons.train_rounded,
-              color: Colors.white, size: 30),
+          child: const Icon(Icons.train_rounded, color: Colors.white, size: 30),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -493,11 +460,7 @@ class _HomeScreenState extends State<HomeScreen>
             children: [
               ShaderMask(
                 shaderCallback: (bounds) => const LinearGradient(
-<<<<<<< HEAD
                   colors: [Color(0xFF00FF41), Color(0xFF00DD35)],
-=======
-                  colors: [Colors.white, Color(0xFFB0ABFF)],
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                 ).createShader(bounds),
                 child: const Text(
                   'Catch The Train',
@@ -602,8 +565,7 @@ class _HomeScreenState extends State<HomeScreen>
                     fontSize: 13,
                     fontWeight: FontWeight.w700)),
             Text(label,
-                style: const TextStyle(
-                    color: _kTextSecondary, fontSize: 10)),
+                style: const TextStyle(color: _kTextSecondary, fontSize: 10)),
           ],
         ),
       ),
@@ -754,15 +716,9 @@ class _HomeScreenState extends State<HomeScreen>
           decoration: BoxDecoration(
             gradient: _loading
                 ? const LinearGradient(
-<<<<<<< HEAD
                     colors: [Color(0xFF0a0a0a), Color(0xFF0a0a0a)])
                 : const LinearGradient(
                     colors: [_kAccent, Color(0xFF00DD35)],
-=======
-                    colors: [Color(0xFF4A4285), Color(0xFF3D5975)])
-                : const LinearGradient(
-                    colors: [_kPrimary, Color(0xFF8B7FFF)],
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                   ),
@@ -771,11 +727,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ? []
                 : [
                     BoxShadow(
-<<<<<<< HEAD
                       color: _kAccent.withOpacity(0.45),
-=======
-                      color: _kPrimary.withOpacity(0.45),
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                       blurRadius: 22,
                       offset: const Offset(0, 10),
                     ),
@@ -811,8 +763,7 @@ class _HomeScreenState extends State<HomeScreen>
                 : const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.search_rounded,
-                          size: 24, color: Colors.white),
+                      Icon(Icons.search_rounded, size: 24, color: Colors.white),
                       SizedBox(width: 12),
                       Text('Find My Train',
                           style: TextStyle(
@@ -844,30 +795,18 @@ class _HomeScreenState extends State<HomeScreen>
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-<<<<<<< HEAD
           colors: [Color(0xFF0f0f0f), Color(0xFF000000)],
-=======
-          colors: [Color(0xFF1B1F45), Color(0xFF151B3B)],
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-<<<<<<< HEAD
           color: _kAccent.withOpacity(0.35),
-=======
-          color: _kPrimary.withOpacity(0.35),
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-<<<<<<< HEAD
             color: _kAccent.withOpacity(0.25),
-=======
-            color: _kPrimary.withOpacity(0.25),
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
             blurRadius: 30,
             offset: const Offset(0, 12),
           ),
@@ -880,11 +819,7 @@ class _HomeScreenState extends State<HomeScreen>
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-<<<<<<< HEAD
                 colors: [_kAccent.withOpacity(0.35), Colors.transparent],
-=======
-                colors: [_kPrimary.withOpacity(0.35), Colors.transparent],
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -898,25 +833,17 @@ class _HomeScreenState extends State<HomeScreen>
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-<<<<<<< HEAD
                     color: _kAccent,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
                           color: _kAccent.withOpacity(0.6),
-=======
-                    color: _kPrimary,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                          color: _kPrimary.withOpacity(0.6),
->>>>>>> 49ff633392ff1748c09a530ced8f14c475302a7d
                           blurRadius: 12,
                           offset: const Offset(0, 4)),
                     ],
                   ),
-                  child:
-                      const Icon(Icons.check_rounded, color: Colors.white, size: 22),
+                  child: const Icon(Icons.check_rounded,
+                      color: Colors.white, size: 22),
                 ),
                 const SizedBox(width: 14),
                 const Column(
@@ -929,8 +856,7 @@ class _HomeScreenState extends State<HomeScreen>
                             fontWeight: FontWeight.w800)),
                     SizedBox(height: 2),
                     Text('Best recommended route',
-                        style: TextStyle(
-                            color: _kTextSecondary, fontSize: 12)),
+                        style: TextStyle(color: _kTextSecondary, fontSize: 12)),
                   ],
                 ),
               ],
@@ -994,7 +920,8 @@ class _HomeScreenState extends State<HomeScreen>
               decoration: BoxDecoration(
                 color: iconColor.withOpacity(0.15),
                 shape: BoxShape.circle,
-                border: Border.all(color: iconColor.withOpacity(0.5), width: 1.5),
+                border:
+                    Border.all(color: iconColor.withOpacity(0.5), width: 1.5),
               ),
               child: Icon(icon, color: iconColor, size: 20),
             ),
@@ -1074,9 +1001,7 @@ class _HomeScreenState extends State<HomeScreen>
             child: Text(
               _resultText!,
               style: const TextStyle(
-                  color: _kTextSecondary,
-                  fontSize: 13,
-                  height: 1.6),
+                  color: _kTextSecondary, fontSize: 13, height: 1.6),
             ),
           ),
         ],
@@ -1107,8 +1032,8 @@ class _HomeScreenState extends State<HomeScreen>
               color: _kError.withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.search_off_rounded,
-                color: _kError, size: 22),
+            child:
+                const Icon(Icons.search_off_rounded, color: _kError, size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -1147,8 +1072,7 @@ class _HomeScreenState extends State<HomeScreen>
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded,
-              size: 16, color: _kTextSecondary),
+          Icon(Icons.info_outline_rounded, size: 16, color: _kTextSecondary),
           SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -1177,9 +1101,9 @@ class _HomeScreenState extends State<HomeScreen>
 
   String _extractArrivalTime(String text) {
     try {
-      final m = RegExp(
-              r'You will reach\s+[^b]+?\s+by\s+(\d{1,2}:\d{2}\s+(?:AM|PM))')
-          .firstMatch(text);
+      final m =
+          RegExp(r'You will reach\s+[^b]+?\s+by\s+(\d{1,2}:\d{2}\s+(?:AM|PM))')
+              .firstMatch(text);
       return m?.group(1) ?? 'See details';
     } catch (_) {
       return 'See details';
@@ -1197,9 +1121,9 @@ class _HomeScreenState extends State<HomeScreen>
 
   String _extractTrainInfo(String text) {
     try {
-      final m = RegExp(
-              r'Catch the\s+([^-]+?)\s+-\s+([^a]+?)\s+at\s+(\d{2}:\d{2})')
-          .firstMatch(text);
+      final m =
+          RegExp(r'Catch the\s+([^-]+?)\s+-\s+([^a]+?)\s+at\s+(\d{2}:\d{2})')
+              .firstMatch(text);
       if (m != null) {
         final no = m.group(1)?.trim() ?? '';
         final name = m.group(2)?.trim() ?? '';
